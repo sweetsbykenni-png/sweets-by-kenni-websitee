@@ -1,0 +1,265 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweets by Kenni | Order Form</title>
+<style>
+:root{
+  --pink:#ff168d; --pink2:#ff65b5; --gold:#e7bd55; --gold2:#ffe7a0;
+  --black:#09070a; --panel:#151016; --cream:#fff7fb; --muted:#d8cbd3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--cream);font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 10%,rgba(255,22,141,.17),transparent 30%),
+    radial-gradient(ellipse at 90% 80%,rgba(231,189,85,.12),transparent 28%),
+    var(--black);
+}
+.page{max-width:920px;margin:0 auto;padding:28px 16px 56px}
+.top{text-align:center;padding:22px 12px 30px}
+.brand{
+  font-family:"Brush Script MT","Segoe Script",cursive;
+  font-size:clamp(42px,8vw,76px);line-height:1.05;font-weight:700;
+  background:linear-gradient(110deg,#fff0b4,#d9a52e 40%,#fff2b7 65%,#f5c94e);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 22px rgba(255,194,62,.18)
+}
+.brand span{color:var(--pink);-webkit-text-fill-color:var(--pink);text-shadow:0 0 18px rgba(255,22,141,.45)}
+.tag{
+  display:inline-block;margin-top:14px;padding:10px 30px;
+  color:#12070e;background:linear-gradient(90deg,#ff168d,#ff70b9,#ff168d);
+  border:2px solid var(--gold);border-radius:4px;
+  font-family:Georgia,serif;font-weight:bold;letter-spacing:5px;
+  box-shadow:0 0 20px rgba(255,22,141,.2)
+}
+.doodles{color:var(--pink2);font-size:23px;letter-spacing:16px;margin-top:13px}
+.card{
+  background:linear-gradient(145deg,rgba(25,18,26,.98),rgba(9,7,10,.98));
+  border:1px solid var(--gold);border-radius:22px;padding:22px;
+  box-shadow:0 0 0 4px rgba(231,189,85,.08),0 18px 45px rgba(0,0,0,.35);
+  margin-bottom:20px
+}
+.section-title{
+  display:flex;align-items:center;gap:12px;margin:0 0 18px;
+  color:var(--pink2);font:italic 27px "Brush Script MT","Segoe Script",cursive
+}
+.section-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--gold),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.full{grid-column:1/-1}
+label,.label{font-size:14px;font-weight:700;color:#fff0f7}
+input,select,textarea{
+  width:100%;padding:13px 14px;border:1px solid var(--gold);
+  border-radius:10px;background:#fff8fc;color:#21131b;font:inherit;outline:none
+}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(255,22,141,.2);border-color:var(--pink)}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.required{color:#ff7dbb}
+.menu{display:grid;gap:10px}
+.menu-category{color:var(--gold2);font-weight:bold;letter-spacing:2px;margin-top:12px}
+.menu-row{
+  display:grid;grid-template-columns:minmax(0,1fr) 95px 115px;
+  align-items:center;gap:12px;padding:10px 12px;
+  border:1px solid rgba(231,189,85,.45);border-radius:12px;
+  background:linear-gradient(90deg,rgba(255,22,141,.08),rgba(255,255,255,.025))
+}
+.item-name{font-weight:700;color:#fff1c9}
+.price{color:var(--gold2);font-weight:700;text-align:center}
+.qty{padding:10px;text-align:center;min-width:0}
+.payment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choice{
+  display:flex;align-items:center;gap:10px;padding:13px;
+  border:1px solid var(--gold);border-radius:12px;background:#1b121b;
+  color:#fff;min-height:48px
+}
+.choice input{width:18px;height:18px;accent-color:var(--pink);margin:0}
+.notice{
+  border-left:4px solid var(--pink);padding:13px 15px;
+  background:rgba(255,22,141,.09);color:#f5e7ef;border-radius:8px;
+  font-size:13px;line-height:1.55
+}
+button{
+  display:block;width:100%;margin-top:22px;padding:16px;
+  border:2px solid var(--gold);border-radius:14px;
+  color:#13070e;background:linear-gradient(90deg,#ff168d,#ff77bd,#ff168d);
+  font-size:18px;font-weight:800;letter-spacing:.4px;cursor:pointer;
+  box-shadow:0 8px 25px rgba(255,22,141,.2)
+}
+button:hover{filter:brightness(1.08)}
+footer{text-align:center;color:#d7c4d0;font-size:12px;line-height:1.6;padding:8px 12px}
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr}.full{grid-column:auto}
+ .payment-grid{grid-template-columns:1fr}
+ .menu-row{grid-template-columns:minmax(0,1fr) 66px 86px;gap:7px;padding:9px}
+ .card{padding:17px}.section-title{font-size:24px}
+ .price{font-size:13px}.item-name{font-size:14px}.qty{padding:9px 5px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div class="brand">Sweets by <span>Kenni</span></div>
+  <div class="tag">ORDER FORM</div>
+  <div class="doodles" aria-hidden="true">♡ ✦ ♡ ✧ ♡</div>
+</header>
+
+<form class="order-form" action="https://formspree.io/f/myewrodr" method="POST">
+  <input type="hidden" name="_subject" value="New Sweets by Kenni order request">
+
+  <section class="card">
+    <h2 class="section-title">Customer Information ✦</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="name">Full name <span class="required">*</span></label>
+        <input id="name" name="customer_name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone number <span class="required">*</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+      </div>
+      <div class="field full">
+        <label for="email">Email address <span class="required">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Order Details ✦</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="order_type">Order type <span class="required">*</span></label>
+        <select id="order_type" name="order_type" required>
+          <option value="">Choose one</option>
+          <option>School order</option>
+          <option>Outside-school order</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pickup_date">Requested pickup date <span class="required">*</span></label>
+        <input id="pickup_date" name="pickup_date" type="date" required>
+      </div>
+      <div class="field">
+        <label for="pickup_time">Preferred pickup time <span class="required">*</span></label>
+        <input id="pickup_time" name="pickup_time" type="time" required>
+      </div>
+      <div class="field">
+        <label for="order_notes_short">Anything else about your order?</label>
+        <input id="order_notes_short" name="order_details" placeholder="Optional">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Menu &amp; Quantity ✦</h2>
+    <p class="hint">All items are $2 each. Enter the quantity you want for each item. Leave items you don't want at 0.</p>
+    <div class="menu">
+      <div class="menu-category">COOKIES</div>
+      <div class="menu-row">
+        <div class="item-name">Cookie Monster</div><div class="price">$2.00</div>
+        <input class="qty" type="number" name="quantity_cookie_monster" min="0" step="1" value="0" aria-label="Cookie Monster quantity">
+      </div>
+      <div class="menu-row">
+        <div class="item-name">Red Velvet</div><div class="price">$2.00</div>
+        <input class="qty" type="number" name="quantity_red_velvet" min="0" step="1" value="0" aria-label="Red Velvet quantity">
+      </div>
+      <div class="menu-row">
+        <div class="item-name">Strawberry</div><div class="price">$2.00</div>
+        <input class="qty" type="number" name="quantity_strawberry" min="0" step="1" value="0" aria-label="Strawberry quantity">
+      </div>
+      <div class="menu-row">
+        <div class="item-name">S'mores</div><div class="price">$2.00</div>
+        <input class="qty" type="number" name="quantity_smores" min="0" step="1" value="0" aria-label="S'mores quantity">
+      </div>
+      <div class="menu-row">
+        <div class="item-name">Chocolate</div><div class="price">$2.00</div>
+        <input class="qty" type="number" name="quantity_chocolate" min="0" step="1" value="0" aria-label="Chocolate quantity">
+      </div>
+      <div class="menu-row">
+        <div class="item-name">Cookies &amp; Cream</div><div class="price">$2.00</div>
+        <input class="qty" type="number" name="quantity_cookies_cream" min="0" step="1" value="0" aria-label="Cookies and Cream quantity">
+      </div>
+      <div class="menu-category">BROWNIES</div>
+      <div class="menu-row">
+        <div class="item-name">Chocolate Brownie</div><div class="price">$2.00</div>
+        <input class="qty" type="number" name="quantity_brownie" min="0" step="1" value="0" aria-label="Chocolate Brownie quantity">
+      </div>
+      <div class="menu-row">
+        <div class="item-name">S'mores Brownie</div><div class="price">$2.00</div>
+        <input class="qty" type="number" name="quantity_smores_brownie" min="0" step="1" value="0" aria-label="S'mores Brownie quantity">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Payment Details ✦</h2>
+    <div class="field">
+      <span class="label">How would you like to pay? <span class="required">*</span></span>
+      <div class="payment-grid">
+        <label class="choice"><input type="radio" name="payment_method" value="Apple Pay" required> Apple Pay</label>
+        <label class="choice"><input type="radio" name="payment_method" value="Cash"> Cash</label>
+        <label class="choice"><input type="radio" name="payment_method" value="Cash App"> Cash App</label>
+      </div>
+    </div>
+    <div class="field" style="margin-top:18px">
+      <span class="label">When would you like to pay? <span class="required">*</span></span>
+      <div class="payment-grid" style="grid-template-columns:repeat(2,1fr)">
+        <label class="choice"><input type="radio" name="payment_timing" value="Pay ahead" required> Pay ahead</label>
+        <label class="choice"><input type="radio" name="payment_timing" value="Pay at pickup"> Pay at pickup</label>
+      </div>
+      <p class="hint">Payment instructions will be sent after your order request is reviewed. Do not send payment until your order is confirmed.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Special Requests ✦</h2>
+    <div class="grid">
+      <div class="field full">
+        <label for="allergies">Allergies or dietary restrictions</label>
+        <textarea id="allergies" name="allergies" placeholder="Please list any allergies we should know about."></textarea>
+      </div>
+      <div class="field full">
+        <label for="notes">Additional notes or special requests</label>
+        <textarea id="notes" name="additional_notes" placeholder="Anything else you'd like us to know?"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Before You Submit ♡</h2>
+    <div class="notice">
+      Submitting this form sends an order request, not a confirmed order. School orders must be requested at least 3 days in advance. Outside-school orders must be requested at least 1 week in advance. Please wait for confirmation and payment instructions before making pickup arrangements.
+    </div>
+    <label class="choice" style="margin-top:16px">
+      <input type="checkbox" name="confirmation_acknowledged" value="I understand" required>
+      I understand my order is not confirmed until Sweets by Kenni contacts me.
+    </label>
+    <button type="submit">Submit Order Request ♡</button>
+  </section>
+</form>
+
+<script>
+document.querySelector('.order-form').addEventListener('submit', function(event) {
+  const quantities = [...document.querySelectorAll('.qty')];
+  const hasItem = quantities.some(input => Number(input.value) > 0);
+  if (!hasItem) {
+    event.preventDefault();
+    alert('Please enter a quantity for at least one menu item.');
+    quantities[0].focus();
+  }
+});
+</script>
+
+<footer>
+  Thank you for supporting Sweets by Kenni!<br>
+  Made with love, pink, and a little sparkle.
+</footer>
+</div>
+</body>
+</html>
+  
